@@ -65,8 +65,21 @@ with st.sidebar:
     
     # API Keys
     st.subheader("API Keys")
-    openai_api_key = st.text_input("OpenAI API Key", type="password", help="Required for Whisper transcription")
-    anthropic_api_key = st.text_input("Anthropic API Key", type="password", help="Required for SOP generation")
+    
+    # Try to get keys from secrets first
+    try:
+        openai_api_key = st.secrets["OPENAI_API_KEY"]
+        anthropic_api_key = st.secrets["ANTHROPIC_API_KEY"]
+        st.success("✅ API Keys loaded from secrets")
+    except:
+        # Fall back to manual input if secrets not available
+        openai_api_key = st.text_input("OpenAI API Key", type="password", help="Required for Whisper transcription")
+        anthropic_api_key = st.text_input("Anthropic API Key", type="password", help="Required for SOP generation")
+        
+        if not openai_api_key or not anthropic_api_key:
+            st.warning("⚠️ Please add your API keys to get started")
+        else:
+            st.success("✅ API Keys entered manually")
     
     st.markdown("---")
     
